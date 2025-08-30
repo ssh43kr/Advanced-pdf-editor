@@ -1,0 +1,105 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1em;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 2em auto;
+    padding: 0 1em;
+}
+
+.drop-zone {
+    border: 2px dashed #ccc;
+    padding: 2em;
+    text-align: center;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.drop-zone.dragover {
+    background-color: #e0e0e0;
+}
+
+.toolbar {
+    margin: 1em 0;
+}
+
+.toolbar button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 0.5em 1em;
+    margin: 0 0.5em;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background-color: #555;
+}
+
+.tools {
+    margin: 1em 0;
+}
+
+.tools label {
+    margin-right: 1em;
+}
+
+.tools input, .tools select, .tools button {
+    margin: 0.5em;
+    padding: 0.5em;
+}
+
+.navigation {
+    margin: 1em 0;
+}
+
+#pdf-canvas {
+    border: 1px solid #ccc;
+    max-width: 100%;
+    height: auto;
+}
+
+#download-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 0.5em 1em;
+    cursor: pointer;
+}
+
+#download-btn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+#download-btn:hover:not(:disabled) {
+    background-color: #555;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .toolbar button, .tools input, .tools select, .tools button {
+        width: 100%;
+        margin: 0.5em 0;
+    }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced PDF Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Advanced PDF Editor</h1>
+        <p>Edit, annotate, and process PDFs in your browser.</p>
+    </header>
+    <main class="container">
+        <section id="upload-section">
+            <h2>Upload PDF</h2>
+            <div id="drop-zone" class="drop-zone">Drag and drop PDF here or click to upload</div>
+            <input type="file" id="pdf-upload" accept="application/pdf" hidden>
+        </section>
+        <section id="edit-section" style="display: none;">
+            <h2>Edit PDF</h2>
+            <div class="toolbar">
+                <button onclick="switchTool('text')">Add Text</button>
+                <button onclick="switchTool('highlight')">Highlight</button>
+                <button onclick="switchTool('draw')">Draw</button>
+                <button onclick="switchTool('form')">Fill Form</button>
+                <button onclick="runOCR()">Run OCR</button>
+            </div>
+            <div id="text-tools" class="tools" style="display: none;">
+                <label>Text: <input type="text" id="text-input" placeholder="Enter text"></label>
+                <label>Font Size: <input type="number" id="font-size" value="12" min="8"></label>
+                <label>Color: <input type="color" id="text-color" value="#000000"></label>
+            </div>
+            <div id="highlight-tools" class="tools" style="display: none;">
+                <label>Highlight Color: <input type="color" id="highlight-color" value="#FFFF00"></label>
+            </div>
+            <div id="draw-tools" class="tools" style="display: none;">
+                <label>Draw Color: <input type="color" id="draw-color" value="#FF0000"></label>
+                <label>Brush Size: <input type="number" id="brush-size" value="2" min="1"></label>
+            </div>
+            <div id="form-tools" class="tools" style="display: none;">
+                <label>Form Field: <select id="form-fields"></select></label>
+                <label>Value: <input type="text" id="form-value" placeholder="Enter value"></label>
+                <button onclick="fillFormField()">Fill Field</button>
+            </div>
+            <div class="navigation">
+                <button onclick="previousPage()">Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button onclick="nextPage()">Next</button>
+            </div>
+            <canvas id="pdf-canvas"></canvas>
+        </section>
+        <section>
+            <h2>Download PDF</h2>
+            <label>Password (optional): <input type="password" id="pdf-password"></label>
+            <button id="download-btn" disabled>Download PDF</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Advanced PDF Editor. All rights reserved.</p>
+    </footer>
+
+    <!-- Load libraries from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/4.6.0/fabric.min.js"></script>
+    <script src="https://unpkg.com/pdf-annotate@2.2.0/dist/pdf-annotate.min.js"></script>
+    <script src="https://unpkg.com/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
